@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak - SDIT Hidayatul Mubtadi'in</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="info-atas">
+    <span>Dsn. Dateng, Ds. Mojotamping, Kec. Bangsal, Kab. Mojokerto</span>
+    <span>Info PPDB Tahun Ajaran 2026/2027</span>
+  </div>
+
+  <header class="navigasi-utama">
+    <div class="identitas-sekolah">
+      <img src="logo.jpeg" alt="Logo SDIT Hidayatul Mubtadi'in" class="logo-sekolah">
+      <div>
+        <div class="nama-sekolah">SDIT Hidayatul Mubtadi'in</div>
+        <div class="slogan-sekolah">Dateng, Mojotamping, Bangsal, Mojokerto</div>
+      </div>
+    </div>
+    <nav>
+      <ul class="daftar-menu">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="profil.html">Profil & Guru</a></li>
+        <li><a href="program.html">Program & Galeri</a></li>
+        <li><a href="ppdb.html">Info PPDB</a></li>
+        <li><a href="kontak.html" class="aktif">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="judul-halaman">
+    <h1>Kontak & Lokasi Sekolah</h1>
+    <p>Informasi alamat sekretariat, jam layanan, dan pengiriman pesan pertanyaan</p>
+  </section>
+
+  <main class="wadah-konten">
+    <div class="susunan-dua">
+      <div class="kartu kartu-aksen">
+        <h3>Alamat & Layanan Administrasi</h3>
+        <p style="margin-top:10px;"><strong>Alamat Lengkap:</strong><br>Dusun Dateng RT 30/RW 08, Desa Mojotamping, Kec. Bangsal, Kab. Mojokerto, Prov. Jawa Timur</p>
+        <p style="margin-top:12px;"><strong>Telepon / WhatsApp:</strong><br>0896-9707-2040</p>
+        <p style="margin-top:12px;"><strong>Email Resmi:</strong><br>sdithidayatulmubtadiin123@gmail.com</p>
+        <p style="margin-top:12px;"><strong>Waktu Penyelenggaraan:</strong><br>Pagi / 6 Hari (Senin – Sabtu)</p>
+        <p style="margin-top:14px;">
+          <a href="https://www.google.com/maps?q=-7.5246,112.5168" target="_blank" class="tombol-utama" style="display:inline-block;">Buka Lokasi di Google Maps</a>
+        </p>
+      </div>
+
+      <!-- BAGIAN INI YANG DIGANTI DENGAN KODE NOMOR 1 -->
+      <div class="kartu kartu-aksen">
+        <h3>Kirim Pesan atau Pendaftaran</h3>
+        <form class="formulir" onsubmit="kirimKeWA(event)" style="margin-top:12px;">
+          <input type="text" id="nama_ortu" placeholder="Nama Lengkap Orang Tua / Wali" required>
+          <input type="text" id="nama_anak" placeholder="Nama Lengkap Calon Siswa" required>
+          <input type="text" id="asal_tk" placeholder="Asal TK / RA (Opsional)">
+          <select id="topik_pesan" required>
+            <option value="Pendaftaran Siswa Baru (PPDB)">Pendaftaran Siswa Baru (PPDB)</option>
+            <option value="Konsultasi Program Sekolah">Konsultasi Program Sekolah</option>
+            <option value="Pertanyaan Umum">Pertanyaan Umum</option>
+          </select>
+          <textarea id="isi_pesan" rows="3" placeholder="Tulis pertanyaan atau catatan tambahan..." required></textarea>
+          <button type="submit">Kirim via WhatsApp Admin</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="kaki-web">
+    <div class="bawah-kaki">
+      <p>©2026 SDIT Hidayatul Mubtadi'in. Seluruh Hak Cipta Dilindungi.</p>
+      <p class="keterangan-tugas">Dibuat untuk tugas mata kuliah Literasi Digital</p>
+    </div>
+  </footer>
+
+  <script>
+    function kirimKeWA(event) {
+      event.preventDefault();
+      
+      const nomorWA = "6289697072040"; 
+      
+      const ortu = document.getElementById("nama_ortu").value;
+      const anak = document.getElementById("nama_anak").value;
+      const tk = document.getElementById("asal_tk").value || "-";
+      const topik = document.getElementById("topik_pesan").value;
+      const pesan = document.getElementById("isi_pesan").value;
+
+      const teksWA = `Assalamu'alaikum Admin SDIT Hidayatul Mubtadiin,%0A%0A` +
+                     `*Keperluan:* ${topik}%0A` +
+                     `*Nama Orang Tua:* ${ortu}%0A` +
+                     `*Nama Calon Siswa:* ${anak}%0A` +
+                     `*Asal TK/RA:* ${tk}%0A` +
+                     `*Pesan:* ${pesan}`;
+
+      window.open(`https://wa.me/${nomorWA}?text=${teksWA}`, "_blank");
+    }
+  </script>
+
+</body>
+</html>
