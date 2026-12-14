@@ -1,11 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
 :root {
   color-scheme: only light;
-}
-
-html, body {
-  background-color: #ffffff !important;
-  color: #1e293b !important;
 }
 
 * {
@@ -15,6 +11,14 @@ html, body {
   font-family: 'Poppins', sans-serif;
 }
 
+html, body {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
 body {
   background-color: #f6f9f7;
   color: #1f2937;
